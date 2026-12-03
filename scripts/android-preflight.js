@@ -7,6 +7,7 @@
  */
 
 const WebDriver = require('webdriver');
+const { execFileSync } = require('child_process');
 const { sleepMs } = require('./utils');
 
 const PLAY_STORE = 'com.android.vending';
@@ -21,6 +22,13 @@ const UPDATING = ['Updating apps…', 'Updating apps...'];
 // How long to wait for Play downloads/installs to finish.
 const UPDATE_TIMEOUT_MS = 45 * 60 * 1000;
 const POLL_MS = 5000;
+
+// Kill any leftover UIAutomator2 server before the next Appium session.
+const stopUiAutomator2 = () => {
+  for (const pkg of ['io.appium.uiautomator2.server', 'io.appium.uiautomator2.server.test']) {
+    execFileSync('adb', ['shell', 'am', 'force-stop', pkg], { stdio: 'ignore' });
+  }
+};
 
 const xpathText = (text) =>
   `//*[@text=${JSON.stringify(text)} or @content-desc=${JSON.stringify(text)}]`;
@@ -117,8 +125,9 @@ const waitForUpdatesToFinish = async (client) => {
     `Timed out after ${UPDATE_TIMEOUT_MS / 60000} minutes waiting for Play updates`);
 };
 
-const createSession = () =>
-  WebDriver.newSession({
+const createSession = () => {
+  stopUiAutomator2();
+  return WebDriver.newSession({
     port: 4723,
     hostname: '0.0.0.0',
     path: '/wd/hub',
@@ -131,6 +140,7 @@ const createSession = () =>
       'appium:autoGrantPermissions': true
     }
   });
+};
 
 async function main () {
   const client = await createSession();
