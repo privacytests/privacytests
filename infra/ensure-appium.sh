@@ -32,7 +32,11 @@ if [[ ! -d "$ANDROID_HOME" ]]; then
 fi
 
 echo "Starting Appium (${APPIUM_BIN}) on port ${APPIUM_PORT}…"
-nohup "$APPIUM_BIN" -p "$APPIUM_PORT" --base-path "$APPIUM_BASE_PATH" >>"$APPIUM_LOG" 2>&1 &
+# Unset so the runner's step cleanup does not kill Appium when this step exits.
+: >"$APPIUM_LOG"
+env -u RUNNER_TRACKING_ID \
+  "$APPIUM_BIN" -p "$APPIUM_PORT" --base-path "$APPIUM_BASE_PATH" \
+  >>"$APPIUM_LOG" 2>&1 </dev/null &
 
 deadline=$((SECONDS + APPIUM_START_TIMEOUT_SEC))
 while (( SECONDS < deadline )); do
