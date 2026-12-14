@@ -34,7 +34,7 @@
     "memoizee": "^0.4.12",
     "minimist": "^1.2.5",
     "mockttp": "^4.4.2",
-    "node-html-parser": "^6.1.13",
+    "node-html-parser": "^9.0.22",
     "open": "^7.3.0",
     "plist": "^3.0.5",
     "sharp": "^0.35.4",
