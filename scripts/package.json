@@ -36,7 +36,7 @@
     "mockttp": "^4.4.2",
     "node-html-parser": "^6.1.13",
     "open": "^7.3.0",
-    "plist": "^3.0.5",
+    "plist": "^5.0.1",
     "sharp": "^0.35.4",
     "webdriver": "^9.14.0",
     "ws": "^8.8.1",
